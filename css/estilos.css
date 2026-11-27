@@ -1,13 +1,15 @@
 :root {
   --fondo: #f5f5fa;
   --tarjeta: #ffffff;
-  --texto: #33333b;
-  --suave: #686878;
+  --texto: #26262e;
+  --suave: #636373;
   --rojo: #e5322d;
-  --rojo-hover: #c92622;
+  --rojo-hover: #c52420;
   --verde: #16a34a;
   --azul: #2563eb;
   --morado: #7c3aed;
+  --naranja: #ea580c;
+  --teal: #0d9488;
   --borde: #e4e4ec;
 }
 
@@ -30,7 +32,6 @@ body {
   padding: 0 20px;
 }
 
-/* Barra superior estilo herramienta web */
 header {
   background: var(--tarjeta);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -44,7 +45,9 @@ header {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  height: 64px;
+  min-height: 64px;
+  gap: 12px;
+  padding: 8px 0;
 }
 
 .marca {
@@ -59,11 +62,16 @@ header {
   color: var(--rojo);
 }
 
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
 nav a {
   color: var(--texto);
   text-decoration: none;
-  margin-left: 22px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -73,42 +81,81 @@ nav a:hover {
   color: var(--rojo);
 }
 
-/* Encabezado central */
 .hero-centro {
   text-align: center;
-  padding: 40px 16px 24px;
+  padding: 36px 16px 18px;
   max-width: 780px;
   margin: 0 auto;
 }
 
 .hero-centro h1 {
-  font-size: 2.2rem;
+  font-size: 2.15rem;
   font-weight: 800;
-  margin-bottom: 12px;
-  color: #1f1f24;
+  margin-bottom: 10px;
+  color: #1b1b20;
 }
 
 .hero-centro p {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--suave);
 }
 
-/* Cuadrícula de herramientas estilo iLovePDF */
+.filtros-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 6px;
+}
+
+.btn-filtro {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.activo {
+  background: var(--rojo);
+  color: #ffffff;
+  border-color: var(--rojo);
+}
+
 .grid-herramientas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin: 24px 0 36px;
+  margin: 20px 0 32px;
+}
+
+@media (max-width: 900px) {
+  .grid-herramientas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-herramientas {
+    grid-template-columns: 1fr;
+  }
+  .hero-centro h1 {
+    font-size: 1.7rem;
+  }
 }
 
 .card-tool {
   background: var(--tarjeta);
   border: 1px solid var(--borde);
   border-radius: 12px;
-  padding: 26px 22px;
+  padding: 24px 20px;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -127,8 +174,8 @@ nav a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  margin-bottom: 16px;
+  font-size: 1.45rem;
+  margin-bottom: 14px;
   font-weight: bold;
 }
 
@@ -136,9 +183,11 @@ nav a:hover {
 .bg-verde { background: #dcfce7; color: var(--verde); }
 .bg-azul { background: #dbeafe; color: var(--azul); }
 .bg-morado { background: #ede9fe; color: var(--morado); }
+.bg-naranja { background: #ffedd5; color: var(--naranja); }
+.bg-teal { background: #ccfbf1; color: var(--teal); }
 
 .card-tool h2 {
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 8px;
 }
@@ -148,7 +197,17 @@ nav a:hover {
   color: var(--suave);
 }
 
-/* Zona de descarga en páginas internas */
+.badge-mini {
+  align-self: flex-start;
+  margin-top: 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--rojo);
+  background: #fef2f2;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
 .caja-descarga {
   background: var(--tarjeta);
   border: 1px solid var(--borde);
@@ -163,13 +222,13 @@ nav a:hover {
   display: inline-block;
   background: var(--rojo);
   color: #ffffff;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  padding: 16px 36px;
+  padding: 15px 32px;
   border-radius: 10px;
   text-decoration: none;
   margin-top: 20px;
-  box-shadow: 0 4px 12px rgba(229, 50, 45, 0.3);
+  box-shadow: 0 4px 12px rgba(229, 50, 45, 0.28);
   transition: background 0.15s ease;
 }
 
@@ -177,19 +236,6 @@ nav a:hover {
   background: var(--rojo-hover);
 }
 
-/* Espacios preparados para Google AdSense */
-.espacio-anuncio {
-  background: #ececf2;
-  border: 1px dashed #c4c4d4;
-  color: var(--suave);
-  text-align: center;
-  padding: 16px;
-  margin: 24px 0;
-  border-radius: 8px;
-  font-size: 0.85rem;
-}
-
-/* Contenido SEO y páginas legales */
 .bloque-texto {
   background: var(--tarjeta);
   border: 1px solid var(--borde);
@@ -198,16 +244,18 @@ nav a:hover {
   margin: 24px 0;
 }
 
-.bloque-texto h2, .bloque-texto h1 {
+.bloque-texto h2,
+.bloque-texto h1 {
   margin-bottom: 14px;
-  color: #1f1f24;
+  color: #1b1b20;
 }
 
 .bloque-texto h3 {
-  margin: 20px 0 8px;
+  margin: 18px 0 8px;
 }
 
-.bloque-texto p, .bloque-texto li {
+.bloque-texto p,
+.bloque-texto li {
   color: var(--suave);
   margin-bottom: 10px;
 }
@@ -219,8 +267,8 @@ nav a:hover {
 footer {
   background: var(--tarjeta);
   border-top: 1px solid var(--borde);
-  padding: 28px 0;
-  margin-top: 48px;
+  padding: 26px 0;
+  margin-top: 44px;
   font-size: 0.9rem;
   color: var(--suave);
 }
@@ -232,10 +280,15 @@ footer {
   gap: 16px;
 }
 
+.pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
 .pie-enlaces a {
   color: var(--suave);
   text-decoration: none;
-  margin-right: 18px;
 }
 
 .pie-enlaces a:hover {
