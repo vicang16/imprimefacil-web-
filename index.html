@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ImprimeFácil PDF | Plantillas y Formatos Gratis para Descargar</title>
-  <meta name="description" content="Herramientas y plantillas PDF listas para imprimir: cartas navideñas, etiquetas de regalos, presupuestos y organizadores." />
+  <meta name="description" content="Descarga plantillas imprimibles en PDF listas para usar: cartas navideñas, etiquetas de regalos, presupuestos, lista de compras, vales y organizadores." />
   <link rel="stylesheet" href="css/estilos.css" />
 </head>
 <body>
@@ -14,6 +14,7 @@
       <nav>
         <a href="index.html">Todas las Plantillas</a>
         <a href="plantillas/carta-papa-noel.html">Navidad</a>
+        <a href="plantillas/planificador-semanal.html">Organización</a>
         <a href="legales/sobre-nosotros.html">Nosotros</a>
       </nav>
     </div>
@@ -25,53 +26,71 @@
       <p>Descarga formatos listos para imprimir en tamaño A4 o Carta. Sin registros, rápido y pensado para el hogar, estudios y organización.</p>
     </section>
 
-    <div class="espacio-anuncio">Espacio para Banner Horizontal de Google AdSense (728x90 / Responsive)</div>
-
-    <div class="filtros-bar" style="display:flex; gap:10px; flex-wrap:wrap; margin:20px 0 8px;">
-  <button type="button" class="btn-filtro activo" data-cat="todos">Todos</button>
-  <button type="button" class="btn-filtro" data-cat="navidad">Navidad</button>
-  <button type="button" class="btn-filtro" data-cat="organizacion">Organización</button>
+    <div class="filtros-bar">
+      <button type="button" class="btn-filtro activo" data-cat="todos">Todos</button>
+      <button type="button" class="btn-filtro" data-cat="navidad">Navidad</button>
+      <button type="button" class="btn-filtro" data-cat="organizacion">Organización</button>
     </div>
-    
+
     <section class="grid-herramientas">
-      <a class="card-tool" href="plantillas/carta-papa-noel.html">
+      <a class="card-tool" data-cat="navidad" href="plantillas/carta-papa-noel.html">
         <div>
           <div class="icono-box bg-rojo">🎅</div>
           <h2>Carta a Papá Noel</h2>
-          <p>Plantilla ilustrada y ordenada para que los niños escriban sus deseos y logros del año.</p>
+          <p>Plantilla ordenada para que los niños escriban sus deseos, buenos momentos del año y un mensaje familiar.</p>
         </div>
+        <span class="badge-mini">Navidad</span>
       </a>
 
-      <a class="card-tool" href="plantillas/etiquetas-regalos.html">
+      <a class="card-tool" data-cat="navidad" href="plantillas/etiquetas-regalos.html">
         <div>
           <div class="icono-box bg-verde">🎁</div>
           <h2>Etiquetas para Regalos</h2>
-          <p>Hoja múltiple con tarjetas "Para / De" listas para imprimir, recortar y pegar en tus obsequios.</p>
+          <p>Hoja múltiple con etiquetas "Para / De" listas para imprimir, recortar y pegar en regalos o amigo secreto.</p>
         </div>
+        <span class="badge-mini">Navidad</span>
       </a>
 
-      <a class="card-tool" href="plantillas/presupuesto-navidad.html">
+      <a class="card-tool" data-cat="navidad" href="plantillas/presupuesto-navidad.html">
         <div>
           <div class="icono-box bg-azul">📊</div>
           <h2>Presupuesto Navideño</h2>
-          <p>Controla tus compras, regalos y gastos familiares sin pasarte de tu meta mensual.</p>
+          <p>Controla tus compras, regalos y gastos familiares comparando lo estimado con el gasto real.</p>
         </div>
+        <span class="badge-mini">Navidad</span>
       </a>
 
-      <a class="card-tool" href="plantillas/presupuesto-navidad.html">
+      <a class="card-tool" data-cat="organizacion" href="plantillas/planificador-semanal.html">
         <div>
           <div class="icono-box bg-morado">📅</div>
           <h2>Planificador Semanal</h2>
           <p>Organiza tus pendientes diarios, metas de trabajo y actividades de la semana en una sola hoja.</p>
         </div>
+        <span class="badge-mini">Organización</span>
+      </a>
+
+      <a class="card-tool" data-cat="navidad" href="plantillas/lista-compras-navidad.html">
+        <div>
+          <div class="icono-box bg-naranja">🛒</div>
+          <h2>Lista de Compras Navideñas</h2>
+          <p>Checklist práctico para cena, panetón, bebidas, adornos y compras del hogar sin olvidar nada.</p>
+        </div>
+        <span class="badge-mini">Navidad</span>
+      </a>
+
+      <a class="card-tool" data-cat="organizacion" href="plantillas/vales-regalo.html">
+        <div>
+          <div class="icono-box bg-teal">🎟️</div>
+          <h2>Vales y Cupones de Regalo</h2>
+          <p>Tarjetas imprimibles de detalles especiales, salidas en familia o ayudas en casa para regalar.</p>
+        </div>
+        <span class="badge-mini">Organización</span>
       </a>
     </section>
 
-    <div class="espacio-anuncio">Espacio para Bloque de Anuncios Display de Google AdSense</div>
-
     <section class="bloque-texto">
       <h2>¿Por qué usar plantillas PDF listas para imprimir?</h2>
-      <p>Ahorras tiempo de diseño y evitas problemas de márgenes desconfigurados al momento de imprimir desde casa o en una cabina/imprenta. Todos nuestros documentos están optimizados para descarga inmediata y lectura clara.</p>
+      <p>Ahorras tiempo de diseño y evitas problemas de márgenes desconfigurados al momento de imprimir desde casa o en una cabina/imprenta. Todos nuestros documentos están pensados para descarga rápida y lectura clara.</p>
     </section>
   </main>
 
@@ -86,5 +105,7 @@
       </div>
     </div>
   </footer>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
