@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad | ImprimeFácil PDF</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header><div class="contenedor barra-nav"><a class="marca" href="../index.html">Imprime<span>Fácil</span> PDF</a></div></header>
+  <main class="contenedor">
+    <section class="bloque-texto">
+      <h1>Política de Privacidad</h1>
+      <p>En <strong>ImprimeFácil PDF</strong> valoramos la privacidad de nuestros usuarios. No requerimos registro ni datos personales para descargar las plantillas gratuitas disponibles en este portal.</p>
+      <h3>Cookies y Publicidad (Google AdSense)</h3>
+      <p>Utilizamos servicios de publicidad de terceros como Google AdSense, los cuales emplean cookies para mostrar anuncios basados en visitas previas del usuario a este u otros sitios web. Puedes gestionar tus preferencias de anuncios desde la configuración de tu cuenta de Google.</p>
+    </section>
+  </main>
+</body>
+</html>

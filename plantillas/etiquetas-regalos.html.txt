@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etiquetas de Regalos Navideños en PDF Gratis | ImprimeFácil PDF</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header>
+    <div class="contenedor barra-nav">
+      <a class="marca" href="../index.html">Imprime<span>Fácil</span> PDF</a>
+      <nav>
+        <a href="../index.html">Inicio</a>
+        <a href="carta-papa-noel.html">Carta Papá Noel</a>
+        <a href="presupuesto-navidad.html">Presupuesto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="caja-descarga">
+      <div class="icono-box bg-verde" style="margin: 0 auto 16px;">🎁</div>
+      <h1>Etiquetas para Regalos de Navidad (PDF)</h1>
+      <p>Hoja imprimible con etiquetas "Para / De" listas para recortar y colocar en tus regalos o intercambio de amigo secreto.</p>
+      <a class="btn-gigante" href="../pdfs/etiquetas-regalos-hoja.pdf" download>⬇ Descargar Etiquetas PDF</a>
+    </section>
+
+    <div class="espacio-anuncio">Espacio para Anuncio de Google AdSense</div>
+
+    <section class="bloque-texto">
+      <h2>Recomendaciones de papel y acabado</h2>
+      <p>Para que las etiquetas queden firmes y no se doblen con facilidad, te sugerimos imprimirlas sobre cartulina blanca, papel opalina o papel adhesivo tamaño A4.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor pie-flex">
+      <p>© 2026 ImprimeFácil PDF</p>
+      <div class="pie-enlaces">
+        <a href="../legales/privacidad.html">Privacidad</a>
+        <a href="../legales/terminos.html">Términos</a>
+        <a href="../legales/contacto.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

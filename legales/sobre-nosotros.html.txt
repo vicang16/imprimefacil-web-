@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Nosotros | ImprimeFácil PDF</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header><div class="contenedor barra-nav"><a class="marca" href="../index.html">Imprime<span>Fácil</span> PDF</a></div></header>
+  <main class="contenedor">
+    <section class="bloque-texto">
+      <h1>Sobre Nosotros</h1>
+      <p><strong>ImprimeFácil PDF</strong> nace con el objetivo de ofrecer recursos imprimibles prácticos, claros y gratuitos que faciliten la organización diaria, las actividades escolares y las celebraciones familiares en todo el mundo hispanohablante.</p>
+    </section>
+  </main>
+</body>
+</html>
