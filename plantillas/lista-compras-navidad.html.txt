@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Compras Navideñas en PDF Gratis | ImprimeFácil PDF</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header>
+    <div class="contenedor barra-nav">
+      <a class="marca" href="../index.html">Imprime<span>Fácil</span> PDF</a>
+      <nav>
+        <a href="../index.html">Todas las Plantillas</a>
+        <a href="presupuesto-navidad.html">Presupuesto</a>
+        <a href="etiquetas-regalos.html">Etiquetas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="caja-descarga">
+      <div class="icono-box bg-naranja" style="margin: 0 auto 16px;">🛒</div>
+      <h1>Lista de Compras Navideñas para Imprimir (PDF)</h1>
+      <p>Revisa y marca cada producto antes de ir al mercado o supermercado para evitar vueltas extra o compras duplicadas.</p>
+      <a class="btn-gigante" href="../pdfs/lista-compras-navidad.pdf" download>⬇ Descargar Lista en PDF</a>
+    </section>
+
+    <section class="bloque-texto">
+      <h2>Organiza tus compras de fin de año</h2>
+      <p>Separa lo necesario para la cena familiar, bebidas, postres y decoración. Llevar una hoja física o revisarla en tu celular hace que comprar sea mucho más rápido.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor pie-flex">
+      <p>© 2026 ImprimeFácil PDF</p>
+      <div class="pie-enlaces">
+        <a href="../legales/privacidad.html">Privacidad</a>
+        <a href="../legales/terminos.html">Términos</a>
+        <a href="../legales/contacto.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
