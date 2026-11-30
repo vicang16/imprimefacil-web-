@@ -237,7 +237,7 @@
 
     .imagen-regalo-box img {
       width: 100%;
-      max-height: 220px;
+      max-height: 240px;
       object-fit: contain;
       border-radius: 8px;
       display: none;
@@ -444,12 +444,24 @@
   <script>
     const CATALOGO_IMAGENES_REGALO = [
       {
-        id: "amor-corazon",
-        nombre: "Amor corazón",
+        id: "amor-amor",
+        nombre: "Amor San Valentín",
         emoji: "💘",
         candidatos: [
-          "../img/regalos/amor-corazon.jpeg",
+          "../img/regalos/amor-amor.jpeg",
+          "../img/regalos/amor-amor.jpg",
+          "../img/regalos/amor-amor.png",
+          "../img/regalos/amor-amor.webp"
+        ],
+        temas: ["amor"]
+      },
+      {
+        id: "amor-corazon",
+        nombre: "Amor corazón",
+        emoji: "💖",
+        candidatos: [
           "../img/regalos/amor-corazon.jpg",
+          "../img/regalos/amor-corazon.jpeg",
           "../img/regalos/amor-corazon.png",
           "../img/regalos/amor-corazon.webp"
         ],
@@ -569,7 +581,7 @@
 
     const historialUsadas = {};
     let contadorEstilo = 0;
-    let imagenSeleccionadaId = "amor-corazon";
+    let imagenSeleccionadaId = "amor-amor";
     let datosRegaloActual = null;
 
     function cargarImagenConCandidatos(imgEl, emojiEl, candidatos) {
@@ -930,7 +942,7 @@
         : "Tu mensaje sorpresa:";
 
       const imgObj = CATALOGO_IMAGENES_REGALO.find(
-        (item) => item.id === (datosRegaloActual.imagenId || "amor-corazon")
+        (item) => item.id === (datosRegaloActual.imagenId || "amor-amor")
       );
       const cajaImg = document.getElementById("contenedorImagenSorpresa");
       const tagImg = document.getElementById("imgSorpresa");
@@ -970,7 +982,7 @@
           de: raw.d !== undefined ? raw.d : raw.de || "",
           tematica: raw.t || raw.tematica || "amor",
           sentimiento: raw.s || raw.sentimiento || "tierno",
-          imagenId: raw.i || raw.imagenId || "amor-corazon",
+          imagenId: raw.i || raw.imagenId || "amor-amor",
           mensaje: raw.m || raw.mensaje || ""
         };
 
