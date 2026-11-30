@@ -106,6 +106,31 @@
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const botones = document.querySelectorAll(".btn-filtro");
+      const tarjetas = document.querySelectorAll(".card-tool");
+
+      if (!botones.length || !tarjetas.length) return;
+
+      botones.forEach((boton) => {
+        boton.addEventListener("click", function () {
+          botones.forEach((b) => b.classList.remove("activo"));
+          this.classList.add("activo");
+
+          const filtro = (this.getAttribute("data-cat") || "todos").toLowerCase().trim();
+
+          tarjetas.forEach((tarjeta) => {
+            const categoria = (tarjeta.getAttribute("data-cat") || "").toLowerCase().trim();
+            if (filtro === "todos" || categoria === filtro) {
+              tarjeta.style.removeProperty("display");
+            } else {
+              tarjeta.style.display = "none";
+            }
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
