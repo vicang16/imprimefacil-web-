@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animales para Pintar en PDF Gratis | ImprimeFácil PDF</title>
+  <meta name="description" content="Visualiza y descarga gratis dibujos de animales para colorear en PDF listos para imprimir." />
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header>
+    <div class="contenedor barra-nav">
+      <a class="marca" href="../index.html">Imprime<span>Fácil</span> PDF</a>
+      <nav>
+        <a href="../index.html">Inicio</a>
+        <a href="colorear-ninos.html">Colorear Niños</a>
+        <a href="pokemon-pintar.html">Pokémon</a>
+        <a href="origami-ninos.html">Origami</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="hero-centro">
+      <h1>Animales para Pintar (PDF)</h1>
+      <p>Visualiza por dentro cada dibujo de animales y descarga gratis los que quieras imprimir y colorear.</p>
+    </section>
+
+    <div style="max-width: 480px; margin: 0 auto 16px;">
+      <input
+        id="buscador-pdfs"
+        type="search"
+        placeholder="Buscar animal para pintar..."
+        style="width: 100%; padding: 11px 16px; border: 1px solid var(--borde); border-radius: 10px; font-size: 0.95rem;"
+      />
+    </div>
+
+    <section id="catalogo-dinamico" data-prefijo="animales-" data-icono="🐶">
+      <p id="estado-carga-pdfs" style="text-align: center; color: var(--suave); padding: 24px;">
+        Cargando dibujos de animales...
+      </p>
+      <div id="grid-pdfs-auto" class="grid-pdfs"></div>
+      <div id="paginacion-pdfs" style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 20px 0;"></div>
+    </section>
+
+    <section class="bloque-texto">
+      <h2>Actividades creativas con animales para colorear</h2>
+      <p>Ideal para tardes en familia, actividades escolares o para que los niños inventen historias de cada animal mientras pintan.</p>
+    </section>
+  </main>
+
+  <div id="modalPdf" class="modal-overlay" onclick="cerrarSiFondo(event)">
+    <div class="modal-caja">
+      <div class="modal-top">
+        <h3 id="modalTitulo">Vista previa del PDF</h3>
+        <div class="modal-botones">
+          <a id="modalNuevaPestana" class="btn-ver" href="#" target="_blank" rel="noopener">↗ Abrir PDF</a>
+          <a id="modalDescarga" class="btn-descargar-mini" href="#" download>⬇ Descargar PDF</a>
+          <button type="button" class="btn-cerrar-modal" onclick="cerrarVisor()" title="Cerrar">✕</button>
+        </div>
+      </div>
+      <iframe id="modalFrame" class="modal-visor" src=""></iframe>
+    </div>
+  </div>
+
+  <footer>
+    <div class="contenedor pie-flex">
+      <p>© 2026 ImprimeFácil PDF</p>
+      <div class="pie-enlaces">
+        <a href="../legales/privacidad.html">Privacidad</a>
+        <a href="../legales/terminos.html">Términos</a>
+        <a href="../legales/contacto.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/galeria-pdfs.js"></script>
+</body>
+</html>
