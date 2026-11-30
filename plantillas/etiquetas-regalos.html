@@ -468,6 +468,18 @@
         temas: ["amor"]
       },
       {
+        id: "amor-valentin",
+        nombre: "Amor Valentín",
+        emoji: "🌹",
+        candidatos: [
+          "../img/regalos/amor-valentin.jpeg",
+          "../img/regalos/amor-valentin.jpg",
+          "../img/regalos/amor-valentin.png",
+          "../img/regalos/amor-valentin.webp"
+        ],
+        temas: ["amor"]
+      },
+      {
         id: "amor-flores",
         nombre: "Detalle floral",
         emoji: "🌷",
@@ -968,6 +980,18 @@
 
     (function initRegaloDesdeUrl() {
       renderizarCatalogoImagenes();
+
+      const observerEstado = new MutationObserver(() => {
+        const estadoEl = document.getElementById("estado-carga-pdfs");
+        if (estadoEl && estadoEl.textContent.includes("HTTP 403")) {
+          estadoEl.textContent =
+            "Aún no hay etiquetas imprimibles en PDF publicadas en esta sección. ¡Pronto añadiremos nuevas plantillas!";
+        }
+      });
+      const estadoTarget = document.getElementById("estado-carga-pdfs");
+      if (estadoTarget) {
+        observerEstado.observe(estadoTarget, { childList: true, characterData: true, subtree: true });
+      }
 
       const params = new URLSearchParams(window.location.search);
       const token = params.get("r") || params.get("detalle") || params.get("regalo");
