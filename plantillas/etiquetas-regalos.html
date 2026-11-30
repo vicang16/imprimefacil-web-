@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Etiquetas y Regalos con Mensaje Sorpresa | ImprimeFácil PDF</title>
-  <meta name="description" content="Descarga etiquetas imprimibles en PDF para regalos y envía un regalo digital que revela un mensaje sorpresa al abrirse." />
+  <title>Etiquetas y Regalos con Mensaje | ImprimeFácil PDF</title>
+  <meta name="description" content="Descarga etiquetas imprimibles en PDF para regalos y envía un regalo digital con mensaje genuino, redacción cuidada e ícono animado al abrirse." />
   <link rel="stylesheet" href="../css/estilos.css" />
   <style>
     .caja-regalo-sorpresa {
@@ -14,17 +14,34 @@
       padding: 26px;
       margin: 28px 0;
     }
+
+    .grid-controles-regalo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 650px) {
+      .grid-controles-regalo {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .campo-regalo {
       display: flex;
       flex-direction: column;
       gap: 6px;
       margin-bottom: 14px;
     }
+
     .campo-regalo label {
       font-weight: 600;
       font-size: 0.92rem;
+      color: var(--texto);
     }
+
     .campo-regalo input,
+    .campo-regalo select,
     .campo-regalo textarea {
       width: 100%;
       padding: 10px 14px;
@@ -32,15 +49,90 @@
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--texto);
     }
+
+    .fila-acciones-texto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-inspirar {
+      background: #f1f2f6;
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-inspirar:hover {
+      background: #e4e6ee;
+    }
+
     .paquete-abrible {
       text-align: center;
-      padding: 32px 20px;
+      padding: 34px 22px;
       border: 2px dashed var(--borde);
       border-radius: 14px;
       background: #fafafe;
       margin-top: 16px;
+      position: relative;
+      overflow: hidden;
     }
+
+    .icono-dinamico {
+      font-size: 3.6rem;
+      display: inline-block;
+      margin-bottom: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .icono-dinamico.esperando {
+      animation: flotarSuave 2.2s ease-in-out infinite;
+    }
+
+    .icono-dinamico.anim-amor {
+      animation: latidoCorazon 1.15s ease-in-out infinite;
+    }
+
+    .icono-dinamico.anim-fiesta {
+      animation: celebrarSalto 1.1s ease-in-out infinite;
+    }
+
+    .icono-dinamico.anim-calma {
+      animation: respirarBrillo 2.4s ease-in-out infinite;
+    }
+
+    @keyframes flotarSuave {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(-3deg); }
+    }
+
+    @keyframes latidoCorazon {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.22) rotate(-4deg); }
+      50% { transform: scale(1.04); }
+      75% { transform: scale(1.18) rotate(4deg); }
+    }
+
+    @keyframes celebrarSalto {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      30% { transform: translateY(-12px) scale(1.14) rotate(-8deg); }
+      60% { transform: translateY(-4px) scale(1.08) rotate(8deg); }
+    }
+
+    @keyframes respirarBrillo {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+      50% { transform: scale(1.12) rotate(5deg); filter: brightness(1.15); }
+    }
+
     .btn-abrir-regalo {
       background: var(--rojo);
       color: #ffffff;
@@ -50,20 +142,31 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
+
     .btn-abrir-regalo:hover {
       background: var(--rojo-hover);
+      transform: translateY(-1px);
     }
+
     .mensaje-revelado {
       display: none;
       margin-top: 20px;
-      padding: 20px;
+      padding: 22px;
       border-radius: 12px;
       background: #fff5f5;
       border: 1px solid #fecaca;
+      animation: aparecerTarjeta 0.35s ease;
     }
+
     .mensaje-revelado.visible {
       display: block;
+    }
+
+    @keyframes aparecerTarjeta {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
@@ -82,7 +185,7 @@
   <main class="contenedor">
     <section class="hero-centro">
       <h1>Etiquetas para Regalos y Regalo con Mensaje</h1>
-      <p>Descarga etiquetas imprimibles en PDF o crea un regalo digital que muestra tu mensaje secreto cuando lo abran.</p>
+      <p>Descarga etiquetas imprimibles en PDF o envía un regalo digital con temática, sentimiento, redacción cuidada e ícono animado al abrirse.</p>
     </section>
 
     <!-- Visor de regalo recibido por enlace (?regalo=...) -->
@@ -90,36 +193,73 @@
       <h2>🎁 ¡Te enviaron un regalo!</h2>
       <p id="paraQuienRegalo" style="color: var(--suave); margin-bottom: 12px;"></p>
       <div class="paquete-abrible">
-        <div id="iconoRegalo" style="font-size: 3.4rem; margin-bottom: 12px;">🎁</div>
+        <div id="iconoRegalo" class="icono-dinamico esperando">🎁</div>
+        <br />
         <button id="btnAbrirSorpresa" type="button" class="btn-abrir-regalo" onclick="revelarRegalo()">
           Abrir regalo y ver mensaje
         </button>
         <div id="contenidoSorpresa" class="mensaje-revelado">
           <h3 id="tituloSorpresa" style="margin-bottom: 8px; color: #1b1b20;"></h3>
-          <p id="textoSorpresa" style="font-size: 1.05rem; color: var(--texto); white-space: pre-line;"></p>
-          <p id="firmaSorpresa" style="margin-top: 12px; font-weight: 600; color: var(--suave);"></p>
+          <p id="textoSorpresa" style="font-size: 1.08rem; color: var(--texto); white-space: pre-line;"></p>
+          <p id="firmaSorpresa" style="margin-top: 14px; font-weight: 600; color: var(--suave);"></p>
         </div>
       </div>
     </section>
 
-    <!-- Creador de enlace de regalo con mensaje -->
+    <!-- Creador de enlace de regalo con temática, sentimiento y mejora de redacción -->
     <section class="caja-regalo-sorpresa">
       <h2>💌 Enviar un regalo con mensaje al abrirse</h2>
-      <p style="color: var(--suave); margin-bottom: 16px;">Escribe tu mensaje y genera un enlace para compartir: al abrirlo, aparecerá el regalo y al tocarlo se mostrará el mensaje.</p>
+      <p style="color: var(--suave); margin-bottom: 16px;">
+        Elige una temática para que no se repitan las ideas, selecciona el sentimiento y, si escribes tus propias palabras abajo, pulimos la redacción antes de enviarlo.
+      </p>
 
-      <div class="campo-regalo">
-        <label for="destinatarioRegalo">Para (nombre de quien recibe):</label>
-        <input id="destinatarioRegalo" type="text" placeholder="Ej. Sofía" />
+      <div class="grid-controles-regalo">
+        <div class="campo-regalo">
+          <label for="destinatarioRegalo">Para (nombre de quien recibe):</label>
+          <input id="destinatarioRegalo" type="text" placeholder="Ej. Mirla" />
+        </div>
+
+        <div class="campo-regalo">
+          <label for="remitenteRegalo">De parte de:</label>
+          <input id="remitenteRegalo" type="text" placeholder="Ej. Víctor" />
+        </div>
+      </div>
+
+      <div class="grid-controles-regalo">
+        <div class="campo-regalo">
+          <label for="tematicaRegalo">Temática del regalo:</label>
+          <select id="tematicaRegalo" onchange="actualizarSugerenciaSiVacio()">
+            <option value="amor">❤️ Amor</option>
+            <option value="amistad">🤝 Amistad</option>
+            <option value="cumpleanos">🎂 Cumpleaños</option>
+            <option value="animo">🌟 Ánimo y gratitud</option>
+            <option value="navidad">🎄 Navidad y fechas especiales</option>
+          </select>
+        </div>
+
+        <div class="campo-regalo">
+          <label for="sentimientoRegalo">Sentimiento / tono:</label>
+          <select id="sentimientoRegalo">
+            <option value="tierno">Tierno y dulce</option>
+            <option value="apasionado">Profundo y sincero</option>
+            <option value="alegre">Alegre y luminoso</option>
+            <option value="cercano">Cercano y espontáneo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fila-acciones-texto">
+        <button type="button" class="btn-inspirar" onclick="sugerirFraseSinRepetir()">
+          🎲 Sugerir frase genuina (sin repetir)
+        </button>
+        <button type="button" class="btn-inspirar" onclick="previsualizarRedaccionMejorada()">
+          ✍️ Mejorar redacción de lo que escribí
+        </button>
       </div>
 
       <div class="campo-regalo">
-        <label for="remitenteRegalo">De parte de:</label>
-        <input id="remitenteRegalo" type="text" placeholder="Ej. Tu amigo" />
-      </div>
-
-      <div class="campo-regalo">
-        <label for="mensajeRegalo">Mensaje que aparecerá al abrir el regalo:</label>
-        <textarea id="mensajeRegalo" rows="3" placeholder="Escribe aquí tu mensaje especial o sorpresa..."></textarea>
+        <label for="mensajeRegalo">Mensaje o palabras clave (se corrige y pule automáticamente al generar):</label>
+        <textarea id="mensajeRegalo" rows="3" placeholder="Escribe aquí lo que sientes o unas palabras clave, por ejemplo: te quiero mucho, gracias por estar siempre..."></textarea>
       </div>
 
       <button type="button" class="btn-descargar-mini" style="border: none; cursor: pointer;" onclick="generarEnlaceRegalo()">
@@ -177,7 +317,182 @@
 
   <script src="../js/galeria-pdfs.js"></script>
   <script>
+    const FRASES_POR_TEMATICA = {
+      amor: [
+        "No hace falta un día especial para recordarte cuánto me importa tu sonrisa y lo bien que me hace compartir este camino contigo.",
+        "Hay lugares que se vuelven favoritos solo porque estás ahí; gracias por darle tanta calidez a mis días.",
+        "Me gusta la calma que siento cuando hablamos y la forma natural en que logras alegrarme incluso en días pesados.",
+        "Lo que siento por ti no busca grandes discursos, solo estar presente, cuidarte y celebrar cada momento juntos.",
+        "A veces me detengo a pensar en lo bonito que ha sido coincidir contigo y en cuánto valoro lo que somos."
+      ],
+      amistad: [
+        "Las buenas amistades se notan en los detalles sencillos: en la confianza, en las risas sin filtro y en estar cuando hace falta.",
+        "Qué suerte contar con alguien con quien se puede hablar de todo y también guardar silencio sin incomodidad.",
+        "Gracias por cada conversación, por los consejos sinceros y por hacer que los planes simples se vuelvan inolvidables.",
+        "Hay personas que llegan para sumar luz y equilibrio; así se siente tu amistad en mi vida."
+      ],
+      cumpleanos: [
+        "Que este nuevo año de vida te traiga motivos reales para sonreír, salud, tranquilidad y metas que te emocionen.",
+        "Hoy celebramos tu historia y todo lo bueno que estás construyendo; que nunca te falten razones para disfrutar.",
+        "Deseo que este cumpleaños sea el inicio de una etapa llena de aprendizajes bonitos, encuentros sinceros y alegría."
+      ],
+      animo: [
+        "Si hoy el día pesa un poco, recuerda que no tienes que resolverlo todo de golpe; vas dando pasos que valen.",
+        "Quiero recordarte lo capaz que eres y lo mucho que se nota el esfuerzo que pones en lo que haces.",
+        "A veces un respiro, una buena pausa o unas palabras sinceras ayudan a mirar todo con más claridad. Aquí estoy."
+      ],
+      navidad: [
+        "Que estas fechas traigan paz a tu hogar, mesas compartidas con calma y momentos que se queden guardados en el corazón.",
+        "Más allá de las luces y los regalos, lo más valioso de estas fiestas es desearle lo mejor a quienes queremos bien.",
+        "Que el cierre de año te encuentre en paz y con la ilusión intacta para lo que viene."
+      ]
+    };
+
+    const CONFIG_TEMATICA = {
+      amor: { iconoCerrado: "💝", iconoAbierto: "💖", anim: "anim-amor", etiqueta: "Con todo mi cariño" },
+      amistad: { iconoCerrado: "🤝", iconoAbierto: "✨", anim: "anim-fiesta", etiqueta: "Con aprecio sincero" },
+      cumpleanos: { iconoCerrado: "🎂", iconoAbierto: "🎉", anim: "anim-fiesta", etiqueta: "¡Feliz cumpleaños!" },
+      animo: { iconoCerrado: "🌱", iconoAbierto: "🌟", anim: "anim-calma", etiqueta: "Un abrazo de apoyo" },
+      navidad: { iconoCerrado: "🎄", iconoAbierto: "⭐", anim: "anim-fiesta", etiqueta: "Felices fiestas" }
+    };
+
+    const ultimaFrasePorTema = {};
     let datosRegaloActual = null;
+
+    function corregirOrtografiaBasica(texto) {
+      let limpio = texto.replace(/\s+/g, " ").trim();
+      if (!limpio) return "";
+
+      const reemplazos = [
+        [/\bmas\b/gi, "más"],
+        [/\btu\b/gi, "tú"],
+        [/\bmi\b/gi, "mi"],
+        [/\bsi\b/gi, "sí"],
+        [/\bque\b/gi, "que"],
+        [/\bpor que\b/gi, "por qué"],
+        [/\bporque\b/gi, "porque"],
+        [/\bcorazon\b/gi, "corazón"],
+        [/\bcarino\b/gi, "cariño"],
+        [/\bfelicidad\b/gi, "felicidad"],
+        [/\bemocion\b/gi, "emoción"],
+        [/\bjamas\b/gi, "jamás"],
+        [/\btambien\b/gi, "también"],
+        [/\bdespues\b/gi, "después"],
+        [/\bademas\b/gi, "además"],
+        [/\basi\b/gi, "así"],
+        [/\btranquilidad\b/gi, "tranquilidad"],
+        [/\bregalo\b/gi, "regalo"]
+      ];
+
+      reemplazos.forEach(([patron, cambio]) => {
+        limpio = limpio.replace(patron, (match) => {
+          if (match[0] === match[0].toUpperCase() && match[0] !== match[0].toLowerCase()) {
+            return cambio.charAt(0).toUpperCase() + cambio.slice(1);
+          }
+          return cambio;
+        });
+      });
+
+      limpio = limpio.replace(/\s+([,.;!?])/g, "$1");
+      limpio = limpio.charAt(0).toUpperCase() + limpio.slice(1);
+
+      if (!/[.!?…]$/.test(limpio)) {
+        limpio += ".";
+      }
+
+      return limpio;
+    }
+
+    function pulirRedaccionConSentimiento(textoUsuario, tematica, sentimiento) {
+      const baseCorregida = corregirOrtografiaBasica(textoUsuario);
+      if (!baseCorregida) return "";
+
+      const conectores = {
+        tierno: {
+          amor: "Con todo el cariño del mundo te digo: ",
+          amistad: "Con mucho afecto quiero compartirte esto: ",
+          cumpleanos: "Con una sonrisa enorme en este día: ",
+          animo: "Con mucho cariño y calma te recuerdo: ",
+          navidad: "Con el corazón lleno de buenos deseos: "
+        },
+        apasionado: {
+          amor: "Desde lo más profundo de lo que siento: ",
+          amistad: "De corazón y sin rodeos: ",
+          cumpleanos: "Hoy celebro tu vida con toda ilusión: ",
+          animo: "Creo firmemente en ti y te lo digo así: ",
+          navidad: "Con toda la fuerza de mis mejores deseos: "
+        },
+        alegre: {
+          amor: "¡Qué bonito es sentir esto! ",
+          amistad: "¡Qué alegría compartir momentos así! ",
+          cumpleanos: "¡A celebrar a lo grande! ",
+          animo: "¡Vamos con buena energía! ",
+          navidad: "¡Qué lindos momentos se vienen! "
+        },
+        cercano: {
+          amor: "Así, tal cual lo siento: ",
+          amistad: "Como siempre, directo y sincero: ",
+          cumpleanos: "En tu día especial, quería decirte: ",
+          animo: "Entre tú y yo, quería recordarte: ",
+          navidad: "Pensando en ti en estas fechas: "
+        }
+      };
+
+      const prefijoSentimiento =
+        (conectores[sentimiento] && conectores[sentimiento][tematica]) || "";
+
+      const yaTieneEntrada = /^(con |desde |hoy |creo |¡|así,|como |en tu |entre |pensando )/i.test(
+        baseCorregida
+      );
+
+      if (yaTieneEntrada) {
+        return baseCorregida;
+      }
+
+      const minusculaInicial =
+        baseCorregida.charAt(0).toLowerCase() + baseCorregida.slice(1);
+      return prefijoSentimiento + minusculaInicial;
+    }
+
+    function sugerirFraseSinRepetir() {
+      const tematica = document.getElementById("tematicaRegalo").value;
+      const sentimiento = document.getElementById("sentimientoRegalo").value;
+      const lista = FRASES_POR_TEMATICA[tematica] || FRASES_POR_TEMATICA.amor;
+
+      let candidatas = lista.filter((frase) => frase !== ultimaFrasePorTema[tematica]);
+      if (!candidatas.length) candidatas = lista;
+
+      const elegida = candidatas[Math.floor(Math.random() * candidatas.length)];
+      ultimaFrasePorTema[tematica] = elegida;
+
+      document.getElementById("mensajeRegalo").value = pulirRedaccionConSentimiento(
+        elegida,
+        tematica,
+        sentimiento
+      );
+    }
+
+    function previsualizarRedaccionMejorada() {
+      const textarea = document.getElementById("mensajeRegalo");
+      const tematica = document.getElementById("tematicaRegalo").value;
+      const sentimiento = document.getElementById("sentimientoRegalo").value;
+
+      if (!textarea.value.trim()) {
+        sugerirFraseSinRepetir();
+        return;
+      }
+
+      textarea.value = pulirRedaccionConSentimiento(textarea.value, tematica, sentimiento);
+    }
+
+    function actualizarSugerenciaSiVacio() {
+      const tematica = document.getElementById("tematicaRegalo").value;
+      const cfg = CONFIG_TEMATICA[tematica] || CONFIG_TEMATICA.amor;
+      const textarea = document.getElementById("mensajeRegalo");
+      if (!textarea.value.trim()) {
+        textarea.placeholder = `Escribe tus palabras para ${tematica} (${cfg.etiqueta.toLowerCase()}) o haz clic en "Sugerir frase genuina"...`;
+      }
+    }
 
     function codificarBase64Utf8(texto) {
       const bytes = new TextEncoder().encode(texto);
@@ -202,14 +517,29 @@
     function generarEnlaceRegalo() {
       const para = document.getElementById("destinatarioRegalo").value.trim();
       const de = document.getElementById("remitenteRegalo").value.trim();
-      const mensaje = document.getElementById("mensajeRegalo").value.trim();
+      const tematica = document.getElementById("tematicaRegalo").value;
+      const sentimiento = document.getElementById("sentimientoRegalo").value;
+      let mensajeCrudo = document.getElementById("mensajeRegalo").value.trim();
 
-      if (!mensaje) {
-        alert("Escribe un mensaje para el regalo.");
-        return;
+      if (!mensajeCrudo) {
+        const lista = FRASES_POR_TEMATICA[tematica] || FRASES_POR_TEMATICA.amor;
+        let candidatas = lista.filter((f) => f !== ultimaFrasePorTema[tematica]);
+        if (!candidatas.length) candidatas = lista;
+        mensajeCrudo = candidatas[Math.floor(Math.random() * candidatas.length)];
+        ultimaFrasePorTema[tematica] = mensajeCrudo;
       }
 
-      const payload = JSON.stringify({ para, de, mensaje });
+      const mensajeFinal = pulirRedaccionConSentimiento(mensajeCrudo, tematica, sentimiento);
+      document.getElementById("mensajeRegalo").value = mensajeFinal;
+
+      const payload = JSON.stringify({
+        para: corregirOrtografiaBasica(para).replace(/\.$/, ""),
+        de: corregirOrtografiaBasica(de).replace(/\.$/, ""),
+        tematica,
+        sentimiento,
+        mensaje: mensajeFinal
+      });
+
       const token = codificarBase64Utf8(payload);
       const baseUrl = window.location.origin + window.location.pathname;
       const enlace = `${baseUrl}?regalo=${encodeURIComponent(token)}`;
@@ -223,14 +553,21 @@
 
     function revelarRegalo() {
       if (!datosRegaloActual) return;
-      document.getElementById("iconoRegalo").textContent = "🎉";
+      const tematica = datosRegaloActual.tematica || "amor";
+      const cfg = CONFIG_TEMATICA[tematica] || CONFIG_TEMATICA.amor;
+      const icono = document.getElementById("iconoRegalo");
+
+      icono.textContent = cfg.iconoAbierto;
+      icono.classList.remove("esperando");
+      icono.classList.add(cfg.anim);
+
       document.getElementById("tituloSorpresa").textContent = datosRegaloActual.para
         ? `Un mensaje especial para ${datosRegaloActual.para}:`
         : "Tu mensaje sorpresa:";
       document.getElementById("textoSorpresa").textContent = datosRegaloActual.mensaje;
       document.getElementById("firmaSorpresa").textContent = datosRegaloActual.de
-        ? `Con cariño: ${datosRegaloActual.de}`
-        : "";
+        ? `${cfg.etiqueta}: ${datosRegaloActual.de}`
+        : cfg.etiqueta;
       document.getElementById("contenidoSorpresa").classList.add("visible");
       document.getElementById("btnAbrirSorpresa").style.display = "none";
     }
@@ -244,6 +581,8 @@
         const parsed = JSON.parse(decodificarBase64Utf8(token));
         if (parsed && parsed.mensaje) {
           datosRegaloActual = parsed;
+          const cfg = CONFIG_TEMATICA[parsed.tematica] || CONFIG_TEMATICA.amor;
+          document.getElementById("iconoRegalo").textContent = cfg.iconoCerrado;
           document.getElementById("visorRegaloRecibido").style.display = "block";
           if (parsed.para) {
             document.getElementById("paraQuienRegalo").textContent = `Para: ${parsed.para}`;
@@ -254,3 +593,4 @@
   </script>
 </body>
 </html>
+
