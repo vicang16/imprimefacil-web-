@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Folletos para Pintar en PDF Gratis | ImprimeFácil PDF</title>
-  <meta name="description" content="Visualiza y descarga gratis folletos e historietas navideñas para colorear en PDF listos para imprimir." />
+  <meta name="description" content="Visualiza y descarga gratis folletos e historietas para colorear en PDF listos para imprimir." />
   <link rel="stylesheet" href="../css/estilos.css" />
 </head>
 <body>
@@ -22,57 +22,25 @@
   <main class="contenedor">
     <section class="hero-centro">
       <h1>Folletos e Historietas para Pintar (PDF)</h1>
-      <p>Haz clic en el ícono de visualización para revisar cada folleto por dentro y descarga gratis el que más te guste.</p>
+      <p>Visualiza por dentro cada folleto disponible y descarga gratis los que más te gusten.</p>
     </section>
 
-    <section class="grid-pdfs">
-      <!-- Archivo 1 (Tu historieta de 4 páginas ya lista) -->
-      <article class="card-pdf">
-        <div>
-          <div class="miniatura-pdf" onclick="abrirVisor('../pdfs/folletos-pintar-navidad-1.pdf', 'Historieta: Navidad para Todos (4 págs.)')">
-            <div class="icono-doc">📖</div>
-            <span>👁️ Clic para previsualizar</span>
-          </div>
-          <h3>Historieta: Navidad para Todos</h3>
-          <p>4 escenas ilustradas para colorear sobre Lucía, Mateo y un cachorrito en Nochebuena.</p>
-        </div>
-        <div class="acciones-pdf">
-          <button type="button" class="btn-ver" onclick="abrirVisor('../pdfs/folletos-pintar-navidad-1.pdf', 'Historieta: Navidad para Todos')">👁️ Ver</button>
-          <a class="btn-descargar-mini" href="../pdfs/folletos-pintar-navidad-1.pdf" download>⬇ Descargar</a>
-        </div>
-      </article>
+    <div style="max-width: 480px; margin: 0 auto 16px;">
+      <input
+        id="buscador-pdfs"
+        type="search"
+        placeholder="Buscar folleto por nombre..."
+        style="width: 100%; padding: 11px 16px; border: 1px solid var(--borde); border-radius: 10px; font-size: 0.95rem;"
+      />
+    </div>
 
-      <!-- Archivo 2 -->
-      <article class="card-pdf">
-        <div>
-          <div class="miniatura-pdf" onclick="abrirVisor('../pdfs/folletos-pintar-navidad-2.pdf', 'Folleto: Adornos y Árbol de Navidad')">
-            <div class="icono-doc">🎄</div>
-            <span>👁️ Clic para previsualizar</span>
-          </div>
-          <h3>Adornos y Árbol de Navidad</h3>
-          <p>Láminas con esferas, estrellas, botas navideñas y arbolitos listos para pintar y recortar.</p>
-        </div>
-        <div class="acciones-pdf">
-          <button type="button" class="btn-ver" onclick="abrirVisor('../pdfs/folletos-pintar-navidad-2.pdf', 'Folleto: Adornos y Árbol de Navidad')">👁️ Ver</button>
-          <a class="btn-descargar-mini" href="../pdfs/folletos-pintar-navidad-2.pdf" download>⬇ Descargar</a>
-        </div>
-      </article>
-
-      <!-- Archivo 3 -->
-      <article class="card-pdf">
-        <div>
-          <div class="miniatura-pdf" onclick="abrirVisor('../pdfs/folletos-pintar-navidad-3.pdf', 'Folleto: Papá Noel y Renos')">
-            <div class="icono-doc">🎅</div>
-            <span>👁️ Clic para previsualizar</span>
-          </div>
-          <h3>Papá Noel y sus Renos</h3>
-          <p>Dibujos de trazo grueso pensados para niños pequeños que usan crayones o lápices de colores.</p>
-        </div>
-        <div class="acciones-pdf">
-          <button type="button" class="btn-ver" onclick="abrirVisor('../pdfs/folletos-pintar-navidad-3.pdf', 'Folleto: Papá Noel y Renos')">👁️ Ver</button>
-          <a class="btn-descargar-mini" href="../pdfs/folletos-pintar-navidad-3.pdf" download>⬇ Descargar</a>
-        </div>
-      </article>
+    <!-- Aquí se cargan automáticamente todos los PDFs que empiecen con "folletos-pintar-" -->
+    <section id="catalogo-dinamico" data-prefijo="folletos-pintar-" data-icono="🎨">
+      <p id="estado-carga-pdfs" style="text-align: center; color: var(--suave); padding: 24px;">
+        Cargando folletos disponibles...
+      </p>
+      <div id="grid-pdfs-auto" class="grid-pdfs"></div>
+      <div id="paginacion-pdfs" style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 20px 0;"></div>
     </section>
 
     <section class="bloque-texto">
@@ -81,12 +49,10 @@
       <ul>
         <li><strong>Lápices de colores y crayones:</strong> Imprime en papel bond normal de 75g a 80g.</li>
         <li><strong>Plumones, acuarelas o témperas:</strong> Usa cartulina blanca o papel opalina de 120g a 180g para que la tinta no traspase la hoja.</li>
-        <li><strong>Formato cuadernillo:</strong> Si imprimes varias páginas, puedes engraparlas por el borde izquierdo para armar un libro de actividades.</li>
       </ul>
     </section>
   </main>
 
-  <!-- Ventana emergente de visualización -->
   <div id="modalPdf" class="modal-overlay" onclick="cerrarSiFondo(event)">
     <div class="modal-caja">
       <div class="modal-top">
@@ -111,24 +77,6 @@
     </div>
   </footer>
 
-  <script>
-    function abrirVisor(rutaPdf, titulo) {
-      document.getElementById("modalTitulo").textContent = titulo;
-      document.getElementById("modalFrame").src = rutaPdf;
-      document.getElementById("modalDescarga").href = rutaPdf;
-      document.getElementById("modalPdf").classList.add("abierto");
-    }
-
-    function cerrarVisor() {
-      document.getElementById("modalPdf").classList.remove("abierto");
-      document.getElementById("modalFrame").src = "";
-    }
-
-    function cerrarSiFondo(e) {
-      if (e.target.id === "modalPdf") {
-        cerrarVisor();
-      }
-    }
-  </script>
+  <script src="../js/galeria-pdfs.js"></script>
 </body>
 </html>
