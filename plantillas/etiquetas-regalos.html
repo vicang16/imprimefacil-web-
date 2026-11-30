@@ -295,10 +295,9 @@
   <main class="contenedor">
     <section class="hero-centro">
       <h1>Etiquetas para Regalos y Regalo con Mensaje</h1>
-      <p>Descarga etiquetas imprimibles en PDF o envía un regalo digital eligiendo una imagen de nuestro catálogo, temática, sentimiento e ícono animado.</p>
+      <p>Descarga etiquetas imprimibles en PDF o envía un regalo digital eligiendo una imagen del catálogo, temática, sentimiento e ícono animado.</p>
     </section>
 
-    <!-- Visor de regalo recibido por enlace -->
     <section id="visorRegaloRecibido" class="caja-regalo-sorpresa" style="display: none;">
       <h2>🎁 ¡Tienes un regalo especial!</h2>
       <p id="paraQuienRegalo" style="color: var(--suave); margin-bottom: 12px;"></p>
@@ -320,7 +319,6 @@
       </div>
     </section>
 
-    <!-- Creador de regalo con catálogo de imágenes y envío directo -->
     <section class="caja-regalo-sorpresa">
       <h2>💌 Crear y enviar un regalo con mensaje</h2>
       <p style="color: var(--suave); margin-bottom: 16px;">
@@ -363,7 +361,7 @@
       </div>
 
       <div class="campo-regalo">
-        <label>Elige una imagen de nuestro catálogo (opcional):</label>
+        <label>Elige una imagen de nuestro catálogo:</label>
         <div id="catalogoImagenesRegalo" class="catalogo-imagenes-regalo"></div>
       </div>
 
@@ -444,15 +442,14 @@
 
   <script src="../js/galeria-pdfs.js"></script>
   <script>
-    // Catálogo de imágenes del regalo (puedes subir archivos PNG/JPG a ../img/regalos/)
     const CATALOGO_IMAGENES_REGALO = [
-      { id: "ninguna", nombre: "Sin imagen", emoji: "✉️", archivo: "", temas: ["amor", "amistad", "cumpleanos", "animo", "navidad"] },
-      { id: "amor-corazon", nombre: "Corazón tierno", emoji: "💘", archivo: "../img/regalos/amor-corazon.png", temas: ["amor"] },
-      { id: "amor-flores", nombre: "Detalle floral", emoji: "🌷", archivo: "../img/regalos/amor-flores.png", temas: ["amor", "cumpleanos"] },
-      { id: "amistad-abrazo", nombre: "Buen equipo", emoji: "🤗", archivo: "../img/regalos/amistad-abrazo.png", temas: ["amistad", "animo"] },
-      { id: "cumple-pastel", nombre: "Pastel festivo", emoji: "🧁", archivo: "../img/regalos/cumple-pastel.png", temas: ["cumpleanos"] },
-      { id: "animo-estrella", nombre: "Luz y calma", emoji: "✨", archivo: "../img/regalos/animo-estrella.png", temas: ["animo", "amistad"] },
-      { id: "navidad-arbol", nombre: "Pino navideño", emoji: "🎄", archivo: "../img/regalos/navidad-arbol.png", temas: ["navidad"] }
+      { id: "amor-corazon", nombre: "Amor corazón", emoji: "💘", archivo: "../img/regalos/amor-corazon.png", respaldo: "../img/regalos/amor-corazon.jpg", temas: ["amor"] },
+      { id: "amor-flores", nombre: "Detalle floral", emoji: "🌷", archivo: "../img/regalos/amor-flores.png", respaldo: "../img/regalos/amor-flores.jpg", temas: ["amor", "cumpleanos"] },
+      { id: "amistad-abrazo", nombre: "Buen equipo", emoji: "🤗", archivo: "../img/regalos/amistad-abrazo.png", respaldo: "../img/regalos/amistad-abrazo.jpg", temas: ["amistad", "animo"] },
+      { id: "cumple-pastel", nombre: "Pastel festivo", emoji: "🧁", archivo: "../img/regalos/cumple-pastel.png", respaldo: "../img/regalos/cumple-pastel.jpg", temas: ["cumpleanos"] },
+      { id: "animo-estrella", nombre: "Luz y calma", emoji: "✨", archivo: "../img/regalos/animo-estrella.png", respaldo: "../img/regalos/animo-estrella.jpg", temas: ["animo", "amistad"] },
+      { id: "navidad-arbol", nombre: "Pino navideño", emoji: "🎄", archivo: "../img/regalos/navidad-arbol.png", respaldo: "../img/regalos/navidad-arbol.jpg", temas: ["navidad"] },
+      { id: "ninguna", nombre: "Sin imagen", emoji: "💌", archivo: "", respaldo: "", temas: ["amor", "amistad", "cumpleanos", "animo", "navidad"] }
     ];
 
     const FRASES_POR_TEMATICA = {
@@ -522,7 +519,12 @@
           return `
             <div class="opcion-img-regalo ${activa}" onclick="seleccionarImagenCatalogo('${item.id}')">
               <div class="thumb-visual">
-                <img src="${item.archivo}" alt="${item.nombre}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+                <img
+                  src="${item.archivo}"
+                  alt="${item.nombre}"
+                  onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                  onerror="if (!this.dataset.triedJpg && '${item.respaldo}') { this.dataset.triedJpg='1'; this.src='${item.respaldo}'; } else { this.style.display='none'; this.nextElementSibling.style.display='inline'; }"
+                />
                 <span>${item.emoji}</span>
               </div>
               <span class="nombre-img">${item.nombre}</span>
@@ -814,32 +816,35 @@
         : "Tu mensaje sorpresa:";
 
       const imgObj = CATALOGO_IMAGENES_REGALO.find(
-        (item) => item.id === (datosRegaloActual.imagenId || "ninguna")
+        (item) => item.id === (datosRegaloActual.imagenId || "amor-corazon")
       );
       const cajaImg = document.getElementById("contenedorImagenSorpresa");
       const tagImg = document.getElementById("imgSorpresa");
       const tagEmoji = document.getElementById("emojiSorpresa");
 
-      if (imgObj && imgObj.id !== "ninguna") {
-        cajaImg.classList.add("visible");
+      cajaImg.classList.add("visible");
+      tagImg.style.display = "none";
+      tagEmoji.style.display = "block";
+
+      if (imgObj && imgObj.archivo) {
         tagEmoji.textContent = imgObj.emoji;
-        tagEmoji.style.display = "block";
-        if (imgObj.archivo) {
-          tagImg.style.display = "none";
-          tagImg.onload = function () {
-            tagImg.style.display = "block";
-            tagEmoji.style.display = "none";
-          };
-          tagImg.onerror = function () {
+        tagImg.dataset.triedJpg = "";
+        tagImg.onload = function () {
+          tagImg.style.display = "block";
+          tagEmoji.style.display = "none";
+        };
+        tagImg.onerror = function () {
+          if (!this.dataset.triedJpg && imgObj.respaldo) {
+            this.dataset.triedJpg = "1";
+            this.src = imgObj.respaldo;
+          } else {
             tagImg.style.display = "none";
             tagEmoji.style.display = "block";
-          };
-          tagImg.src = imgObj.archivo;
-        } else {
-          tagImg.style.display = "none";
-        }
+          }
+        };
+        tagImg.src = imgObj.archivo;
       } else {
-        cajaImg.classList.remove("visible");
+        tagEmoji.textContent = cfg.iconoAbierto;
       }
 
       document.getElementById("textoSorpresa").textContent = datosRegaloActual.mensaje;
