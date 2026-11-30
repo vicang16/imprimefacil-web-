@@ -7,17 +7,29 @@
   const contenedor = document.getElementById("catalogo-dinamico");
   if (!contenedor) return;
 
-  const prefijo = (contenedor.dataset.prefijo || "").toLowerCase();
+  const prefijos = (contenedor.dataset.prefijo || "")
+    .toLowerCase()
+    .split(",")
+    .map((p) => p.trim())
+    .filter(Boolean);
   const iconoDefault = contenedor.dataset.icono || "📄";
 
   let todosLosArchivos = [];
   let filtrados = [];
   let paginaActual = 1;
 
+  function coincidePrefijo(nombreArchivo) {
+    if (!prefijos.length) return true;
+    const bajo = nombreArchivo.toLowerCase();
+    return prefijos.some((pref) => bajo.startsWith(pref));
+  }
+
   function formatearTitulo(nombreArchivo) {
     let limpio = nombreArchivo.replace(/\.pdf$/i, "");
-    if (prefijo && limpio.toLowerCase().startsWith(prefijo)) {
-      limpio = limpio.slice(prefijo.length);
+    const bajo = limpio.toLowerCase();
+    const prefEncontrado = prefijos.find((pref) => bajo.startsWith(pref));
+    if (prefEncontrado) {
+      limpio = limpio.slice(prefEncontrado.length);
     }
     limpio = limpio.replace(/^[-_]+/, "").replace(/[-_]+/g, " ").trim();
     if (!limpio) limpio = nombreArchivo.replace(/\.pdf$/i, "");
@@ -102,7 +114,7 @@
   async function cargarArchivos() {
     const estado = document.getElementById("estado-carga-pdfs");
 
-    // 1. Intentar cargar catálogo local si existe (más rápido y sin límite de API)
+    // 1. Catálogo local opcional (pdfs/catalogo.json)
     try {
       const respJson = await fetch(`../${CARPETA_PDFS}/catalogo.json`, { cache: "no-store" });
       if (respJson.ok) {
@@ -110,7 +122,7 @@
         if (Array.isArray(dataJson) && dataJson.length > 0) {
           todosLosArchivos = dataJson
             .filter((item) => item && item.name && /\.pdf$/i.test(item.name))
-            .filter((item) => !prefijo || item.name.toLowerCase().startsWith(prefijo))
+            .filter((item) => coincidePrefijo(item.name))
             .map((item) => ({
               name: item.name,
               titulo: item.titulo || formatearTitulo(item.name),
@@ -120,11 +132,9 @@
           return;
         }
       }
-    } catch (_) {
-      // Si no hay catalogo.json, continuamos con la API de GitHub
-    }
+    } catch (_) {}
 
-    // 2. Respaldo: consultar carpeta pdfs/ en GitHub
+    // 2. Consulta automática a la carpeta pdfs/ del repositorio
     try {
       const urlApi = `https://api.github.com/repos/${USUARIO_GH}/${REPO_GH}/contents/${CARPETA_PDFS}`;
       const resp = await fetch(urlApi, { cache: "no-store" });
@@ -135,7 +145,7 @@
 
       todosLosArchivos = (Array.isArray(lista) ? lista : [])
         .filter((f) => f.type === "file" && /\.pdf$/i.test(f.name))
-        .filter((f) => !prefijo || f.name.toLowerCase().startsWith(prefijo))
+        .filter((f) => coincidePrefijo(f.name))
         .map((f) => ({
           name: f.name,
           titulo: formatearTitulo(f.name),
@@ -147,8 +157,8 @@
     } catch (err) {
       estado.style.display = "block";
       estado.innerHTML = `
-        No se pudo consultar la carpeta <strong>pdfs/</strong> automáticamente (${err.message}).<br />
-        Verifica que exista la carpeta <strong>pdfs</strong> en minúsculas y contenga <strong>folletos-pintar-navidad-1.pdf</strong>.
+        No se pudo cargar la carpeta <strong>pdfs/</strong> automáticamente (${err.message}).<br />
+        Verifica que exista <strong>pdfs/</strong> en el repositorio y tenga archivos <strong>.pdf</strong>.
       `;
     }
   }
