@@ -743,12 +743,21 @@
         mensaje: mensajeFinal
       };
 
-      const token = codificarBase64Utf8(JSON.stringify(objRegalo));
+      const payloadCorto = {
+        p: paraLimpio,
+        d: deLimpio,
+        t: tematica,
+        s: sentimiento,
+        i: imagenSeleccionadaId,
+        m: mensajeFinal
+      };
+
+      const token = codificarBase64Utf8(JSON.stringify(payloadCorto));
       const baseUrl = window.location.origin + window.location.pathname;
-      const slugPara = paraLimpio
-        ? `&para=${encodeURIComponent(paraLimpio.toLowerCase().replace(/\s+/g, "-"))}`
+      const paramPara = paraLimpio
+        ? `para=${encodeURIComponent(paraLimpio.toLowerCase().replace(/\s+/g, "-"))}&`
         : "";
-      const enlace = `${baseUrl}?detalle=${encodeURIComponent(token)}${slugPara}`;
+      const enlace = `${baseUrl}?${paramPara}r=${encodeURIComponent(token)}`;
 
       const cajaResultado = document.getElementById("resultadoEnlaceRegalo");
       const inputEnlace = document.getElementById("inputEnlaceGenerado");
@@ -757,7 +766,8 @@
       document.getElementById("avisoCopiado").style.display = "none";
 
       const saludoWa = paraLimpio ? `Hola ${paraLimpio}, ` : "Hola, ";
-      const textoWa = `${saludoWa}tienes un detalle preparado aquí: ${enlace}`;
+      const firmaWa = deLimpio ? `${deLimpio} te envió` : "Te enviaron";
+      const textoWa = `${saludoWa}${firmaWa} un detalle en ImprimeFácil PDF (${tematica}): ${enlace}`;
       document.getElementById("btnEnviarWhatsapp").href =
         `https://wa.me/?text=${encodeURIComponent(textoWa)}`;
 
@@ -859,13 +869,24 @@
       renderizarCatalogoImagenes();
 
       const params = new URLSearchParams(window.location.search);
-      const token = params.get("detalle") || params.get("regalo");
+      const token = params.get("r") || params.get("detalle") || params.get("regalo");
       if (!token) return;
 
       try {
-        const parsed = JSON.parse(decodificarBase64Utf8(token));
-        if (parsed && parsed.mensaje) {
-          prepararVisorRegalo(parsed, false);
+        const raw = JSON.parse(decodificarBase64Utf8(token));
+        if (!raw) return;
+
+        const normalizado = {
+          para: raw.p !== undefined ? raw.p : raw.para || "",
+          de: raw.d !== undefined ? raw.d : raw.de || "",
+          tematica: raw.t || raw.tematica || "amor",
+          sentimiento: raw.s || raw.sentimiento || "tierno",
+          imagenId: raw.i || raw.imagenId || "amor-corazon",
+          mensaje: raw.m || raw.mensaje || ""
+        };
+
+        if (normalizado.mensaje) {
+          prepararVisorRegalo(normalizado, false);
         }
       } catch (_) {}
     })();
