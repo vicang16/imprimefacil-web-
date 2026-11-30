@@ -1,6 +1,6 @@
 (function () {
   const USUARIO_GH = "vicang16";
-  const REPO_GH = "imprimefacil-web";
+  const REPO_GH = "imprimefacil-web-";
   const CARPETA_PDFS = "pdfs";
   const POR_PAGINA = 12;
 
