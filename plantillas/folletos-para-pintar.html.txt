@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Descargar Carta a Papá Noel en PDF Gratis | ImprimeFácil PDF</title>
+  <title>Folletos para Pintar en PDF Gratis | ImprimeFácil PDF</title>
   <link rel="stylesheet" href="../css/estilos.css" />
 </head>
 <body>
@@ -11,7 +11,7 @@
     <div class="contenedor barra-nav">
       <a class="marca" href="../index.html">Imprime<span>Fácil</span> PDF</a>
       <nav>
-        <a href="../index.html">Inicio</a>
+        <a href="../index.html">Todas las Plantillas</a>
         <a href="etiquetas-regalos.html">Etiquetas</a>
         <a href="presupuesto-navidad.html">Presupuesto</a>
       </nav>
@@ -20,20 +20,18 @@
 
   <main class="contenedor">
     <section class="caja-descarga">
-      <div class="icono-box bg-rojo" style="margin: 0 auto 16px;">🎅</div>
-      <h1>Carta a Papá Noel para Imprimir (PDF)</h1>
-      <p>Formato en una sola página listo para descargar, imprimir y rellenar a mano en familia.</p>
-      <a class="btn-gigante" href="../pdfs/carta-papa-noel-clasica.pdf" download>⬇ Descargar PDF Gratis</a>
+      <div class="icono-box bg-rojo" style="margin: 0 auto 16px;">🎨</div>
+      <h1>Folletos para Pintar e Imprimir (PDF)</h1>
+      <p>Hojas listas para descargar e imprimir en casa con motivos navideños y creativos para colorear con lápices, crayones o témperas.</p>
+      <a class="btn-gigante" href="../pdfs/folletos-para-pintar.pdf" download>⬇ Descargar Folletos para Pintar PDF</a>
     </section>
 
-    <div class="espacio-anuncio">Espacio para Anuncio de Google AdSense</div>
-
     <section class="bloque-texto">
-      <h2>Detalles de la plantilla y cómo imprimirla</h2>
-      <p>Esta carta está diseñada con líneas amplias para que niños de todas las edades puedan escribir cómodamente sus deseos navideños y un mensaje especial para su familia.</p>
+      <h2>¿Cómo usar estos folletos para colorear?</h2>
+      <p>Imprime las hojas en tamaño A4 o Carta usando papel bond o cartulina ligera. Son ideales para entretener a los niños en vacaciones, reuniones familiares o actividades escolares.</p>
       <ul>
-        <li><strong>Formato:</strong> Archivo PDF estándar compatible con Windows, Mac, Android y iPhone.</li>
-        <li><strong>Tamaño recomendado:</strong> Hoja A4 o Carta (seleccionar "Escala 100%" al imprimir).</li>
+        <li><strong>Lápices y crayones:</strong> Funcionan perfecto en papel bond estándar de 75g a 80g.</li>
+        <li><strong>Plumones o témperas:</strong> Usa papel de mayor gramaje (120g o más) para evitar que la tinta traspase.</li>
       </ul>
     </section>
   </main>
