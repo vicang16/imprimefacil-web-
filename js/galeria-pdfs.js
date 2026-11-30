@@ -21,7 +21,11 @@
     }
     limpio = limpio.replace(/^[-_]+/, "").replace(/[-_]+/g, " ").trim();
     if (!limpio) limpio = nombreArchivo.replace(/\.pdf$/i, "");
-    return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+    return limpio
+      .split(" ")
+      .filter(Boolean)
+      .map((palabra) => palabra.charAt(0).toUpperCase() + palabra.slice(1))
+      .join(" ");
   }
 
   function renderizar() {
@@ -56,7 +60,7 @@
                 <span>👁️ Clic para previsualizar</span>
               </div>
               <h3>${item.titulo}</h3>
-              <p>Formato PDF listo para imprimir en tamaño A4 o Carta.</p>
+              <p>Archivo: <strong>${item.name}</strong> — Listo para imprimir en A4 o Carta.</p>
             </div>
             <div class="acciones-pdf">
               <button type="button" class="btn-ver" onclick="abrirVisor('${rutaLocal}', '${tituloSeguro}')">👁️ Ver</button>
@@ -95,15 +99,41 @@
     });
   }
 
-  async function cargarDesdeGitHub() {
+  async function cargarArchivos() {
     const estado = document.getElementById("estado-carga-pdfs");
+
+    // 1. Intentar cargar catálogo local si existe (más rápido y sin límite de API)
+    try {
+      const respJson = await fetch(`../${CARPETA_PDFS}/catalogo.json`, { cache: "no-store" });
+      if (respJson.ok) {
+        const dataJson = await respJson.json();
+        if (Array.isArray(dataJson) && dataJson.length > 0) {
+          todosLosArchivos = dataJson
+            .filter((item) => item && item.name && /\.pdf$/i.test(item.name))
+            .filter((item) => !prefijo || item.name.toLowerCase().startsWith(prefijo))
+            .map((item) => ({
+              name: item.name,
+              titulo: item.titulo || formatearTitulo(item.name),
+            }));
+          filtrados = [...todosLosArchivos];
+          renderizar();
+          return;
+        }
+      }
+    } catch (_) {
+      // Si no hay catalogo.json, continuamos con la API de GitHub
+    }
+
+    // 2. Respaldo: consultar carpeta pdfs/ en GitHub
     try {
       const urlApi = `https://api.github.com/repos/${USUARIO_GH}/${REPO_GH}/contents/${CARPETA_PDFS}`;
-      const resp = await fetch(urlApi);
-      if (!resp.ok) throw new Error("No se pudo leer la carpeta pdfs");
+      const resp = await fetch(urlApi, { cache: "no-store" });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
       const lista = await resp.json();
 
-      todosLosArchivos = lista
+      todosLosArchivos = (Array.isArray(lista) ? lista : [])
         .filter((f) => f.type === "file" && /\.pdf$/i.test(f.name))
         .filter((f) => !prefijo || f.name.toLowerCase().startsWith(prefijo))
         .map((f) => ({
@@ -116,17 +146,22 @@
       renderizar();
     } catch (err) {
       estado.style.display = "block";
-      estado.textContent = "No se pudieron cargar los archivos en este momento. Verifica que la carpeta pdfs/ tenga archivos subidos.";
+      estado.innerHTML = `
+        No se pudo consultar la carpeta <strong>pdfs/</strong> automáticamente (${err.message}).<br />
+        Verifica que exista la carpeta <strong>pdfs</strong> en minúsculas y contenga <strong>folletos-pintar-navidad-1.pdf</strong>.
+      `;
     }
   }
 
-  cargarDesdeGitHub();
+  cargarArchivos();
 })();
 
 function abrirVisor(rutaPdf, titulo) {
   document.getElementById("modalTitulo").textContent = titulo;
   document.getElementById("modalFrame").src = rutaPdf;
   document.getElementById("modalDescarga").href = rutaPdf;
+  const enlacePestana = document.getElementById("modalNuevaPestana");
+  if (enlacePestana) enlacePestana.href = rutaPdf;
   document.getElementById("modalPdf").classList.add("abierto");
 }
 
