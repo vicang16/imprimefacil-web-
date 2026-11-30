@@ -443,13 +443,85 @@
   <script src="../js/galeria-pdfs.js"></script>
   <script>
     const CATALOGO_IMAGENES_REGALO = [
-      { id: "amor-corazon", nombre: "Amor corazón", emoji: "💘", archivo: "../img/regalos/amor-corazon.png", respaldo: "../img/regalos/amor-corazon.jpg", temas: ["amor"] },
-      { id: "amor-flores", nombre: "Detalle floral", emoji: "🌷", archivo: "../img/regalos/amor-flores.png", respaldo: "../img/regalos/amor-flores.jpg", temas: ["amor", "cumpleanos"] },
-      { id: "amistad-abrazo", nombre: "Buen equipo", emoji: "🤗", archivo: "../img/regalos/amistad-abrazo.png", respaldo: "../img/regalos/amistad-abrazo.jpg", temas: ["amistad", "animo"] },
-      { id: "cumple-pastel", nombre: "Pastel festivo", emoji: "🧁", archivo: "../img/regalos/cumple-pastel.png", respaldo: "../img/regalos/cumple-pastel.jpg", temas: ["cumpleanos"] },
-      { id: "animo-estrella", nombre: "Luz y calma", emoji: "✨", archivo: "../img/regalos/animo-estrella.png", respaldo: "../img/regalos/animo-estrella.jpg", temas: ["animo", "amistad"] },
-      { id: "navidad-arbol", nombre: "Pino navideño", emoji: "🎄", archivo: "../img/regalos/navidad-arbol.png", respaldo: "../img/regalos/navidad-arbol.jpg", temas: ["navidad"] },
-      { id: "ninguna", nombre: "Sin imagen", emoji: "💌", archivo: "", respaldo: "", temas: ["amor", "amistad", "cumpleanos", "animo", "navidad"] }
+      {
+        id: "amor-corazon",
+        nombre: "Amor corazón",
+        emoji: "💘",
+        candidatos: [
+          "../img/regalos/amor-corazon.jpeg",
+          "../img/regalos/amor-corazon.jpg",
+          "../img/regalos/amor-corazon.png",
+          "../img/regalos/amor-corazon.webp"
+        ],
+        temas: ["amor"]
+      },
+      {
+        id: "amor-flores",
+        nombre: "Detalle floral",
+        emoji: "🌷",
+        candidatos: [
+          "../img/regalos/amor-flores.jpeg",
+          "../img/regalos/amor-flores.jpg",
+          "../img/regalos/amor-flores.png",
+          "../img/regalos/amor-flores.webp"
+        ],
+        temas: ["amor", "cumpleanos"]
+      },
+      {
+        id: "amistad-abrazo",
+        nombre: "Buen equipo",
+        emoji: "🤗",
+        candidatos: [
+          "../img/regalos/amistad-abrazo.jpeg",
+          "../img/regalos/amistad-abrazo.jpg",
+          "../img/regalos/amistad-abrazo.png",
+          "../img/regalos/amistad-abrazo.webp"
+        ],
+        temas: ["amistad", "animo"]
+      },
+      {
+        id: "cumple-pastel",
+        nombre: "Pastel festivo",
+        emoji: "🧁",
+        candidatos: [
+          "../img/regalos/cumple-pastel.jpeg",
+          "../img/regalos/cumple-pastel.jpg",
+          "../img/regalos/cumple-pastel.png",
+          "../img/regalos/cumple-pastel.webp"
+        ],
+        temas: ["cumpleanos"]
+      },
+      {
+        id: "animo-estrella",
+        nombre: "Luz y calma",
+        emoji: "✨",
+        candidatos: [
+          "../img/regalos/animo-estrella.jpeg",
+          "../img/regalos/animo-estrella.jpg",
+          "../img/regalos/animo-estrella.png",
+          "../img/regalos/animo-estrella.webp"
+        ],
+        temas: ["animo", "amistad"]
+      },
+      {
+        id: "navidad-arbol",
+        nombre: "Pino navideño",
+        emoji: "🎄",
+        candidatos: [
+          "../img/regalos/navidad-arbol.jpeg",
+          "../img/regalos/navidad-arbol.jpg",
+          "../img/regalos/navidad-arbol.png",
+          "../img/regalos/navidad-arbol.webp"
+        ],
+        temas: ["navidad"]
+      },
+      {
+        id: "ninguna",
+        nombre: "Sin imagen",
+        emoji: "💌",
+        candidatos: [],
+        temas: ["amor", "amistad", "cumpleanos", "animo", "navidad"]
+      }
     ];
 
     const FRASES_POR_TEMATICA = {
@@ -500,6 +572,35 @@
     let imagenSeleccionadaId = "amor-corazon";
     let datosRegaloActual = null;
 
+    function cargarImagenConCandidatos(imgEl, emojiEl, candidatos) {
+      if (!candidatos || !candidatos.length) {
+        imgEl.style.display = "none";
+        if (emojiEl) emojiEl.style.display = emojiEl.tagName === "IMG" ? "none" : "block";
+        return;
+      }
+
+      let idx = 0;
+      imgEl.style.display = "none";
+      if (emojiEl) emojiEl.style.display = emojiEl.tagName === "IMG" ? "none" : "inline";
+
+      imgEl.onload = function () {
+        imgEl.style.display = "block";
+        if (emojiEl) emojiEl.style.display = "none";
+      };
+
+      imgEl.onerror = function () {
+        idx += 1;
+        if (idx < candidatos.length) {
+          imgEl.src = candidatos[idx];
+        } else {
+          imgEl.style.display = "none";
+          if (emojiEl) emojiEl.style.display = emojiEl.tagName === "IMG" ? "none" : "block";
+        }
+      };
+
+      imgEl.src = candidatos[0];
+    }
+
     function renderizarCatalogoImagenes() {
       const contenedor = document.getElementById("catalogoImagenesRegalo");
       const tematica = document.getElementById("tematicaRegalo").value;
@@ -519,12 +620,7 @@
           return `
             <div class="opcion-img-regalo ${activa}" onclick="seleccionarImagenCatalogo('${item.id}')">
               <div class="thumb-visual">
-                <img
-                  src="${item.archivo}"
-                  alt="${item.nombre}"
-                  onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
-                  onerror="if (!this.dataset.triedJpg && '${item.respaldo}') { this.dataset.triedJpg='1'; this.src='${item.respaldo}'; } else { this.style.display='none'; this.nextElementSibling.style.display='inline'; }"
-                />
+                <img alt="${item.nombre}" />
                 <span>${item.emoji}</span>
               </div>
               <span class="nombre-img">${item.nombre}</span>
@@ -532,6 +628,14 @@
           `;
         })
         .join("");
+
+      const tarjetas = contenedor.querySelectorAll(".opcion-img-regalo");
+      tarjetas.forEach((tarjeta, i) => {
+        const item = opciones[i];
+        const imgEl = tarjeta.querySelector("img");
+        const emojiEl = tarjeta.querySelector("span:not(.nombre-img)");
+        cargarImagenConCandidatos(imgEl, emojiEl, item.candidatos);
+      });
     }
 
     function seleccionarImagenCatalogo(id) {
@@ -833,28 +937,13 @@
       const tagEmoji = document.getElementById("emojiSorpresa");
 
       cajaImg.classList.add("visible");
-      tagImg.style.display = "none";
-      tagEmoji.style.display = "block";
-
-      if (imgObj && imgObj.archivo) {
+      if (imgObj && imgObj.candidatos && imgObj.candidatos.length) {
         tagEmoji.textContent = imgObj.emoji;
-        tagImg.dataset.triedJpg = "";
-        tagImg.onload = function () {
-          tagImg.style.display = "block";
-          tagEmoji.style.display = "none";
-        };
-        tagImg.onerror = function () {
-          if (!this.dataset.triedJpg && imgObj.respaldo) {
-            this.dataset.triedJpg = "1";
-            this.src = imgObj.respaldo;
-          } else {
-            tagImg.style.display = "none";
-            tagEmoji.style.display = "block";
-          }
-        };
-        tagImg.src = imgObj.archivo;
+        cargarImagenConCandidatos(tagImg, tagEmoji, imgObj.candidatos);
       } else {
+        tagImg.style.display = "none";
         tagEmoji.textContent = cfg.iconoAbierto;
+        tagEmoji.style.display = "block";
       }
 
       document.getElementById("textoSorpresa").textContent = datosRegaloActual.mensaje;
