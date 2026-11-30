@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Etiquetas y Regalos con Mensaje | ImprimeFácil PDF</title>
-  <meta name="description" content="Descarga etiquetas imprimibles en PDF para regalos y envía un regalo digital con mensaje genuino, redacción cuidada e ícono animado al abrirse." />
+  <meta name="description" content="Descarga etiquetas imprimibles en PDF para regalos y envía un regalo digital con imagen del catálogo, mensaje cuidado e ícono animado al abrirse." />
   <link rel="stylesheet" href="../css/estilos.css" />
   <style>
     .caja-regalo-sorpresa {
@@ -51,6 +51,62 @@
       font-size: 0.95rem;
       background: #ffffff;
       color: var(--texto);
+    }
+
+    .catalogo-imagenes-regalo {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .opcion-img-regalo {
+      border: 2px solid var(--borde);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      background: #fafafe;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .opcion-img-regalo:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .opcion-img-regalo.activa {
+      border-color: var(--rojo);
+      background: #fff5f5;
+    }
+
+    .opcion-img-regalo .thumb-visual {
+      width: 100%;
+      height: 76px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #eef0f6;
+    }
+
+    .opcion-img-regalo .thumb-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .opcion-img-regalo .nombre-img {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--texto);
+      line-height: 1.25;
+      display: block;
     }
 
     .fila-acciones-texto {
@@ -164,6 +220,60 @@
       display: block;
     }
 
+    .imagen-regalo-box {
+      margin: 16px auto 8px;
+      max-width: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      padding: 12px;
+      display: none;
+    }
+
+    .imagen-regalo-box.visible {
+      display: block;
+    }
+
+    .imagen-regalo-box img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .imagen-regalo-box .emoji-respaldo {
+      font-size: 3.5rem;
+      line-height: 1.2;
+    }
+
+    .acciones-envio-regalo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
     @keyframes aparecerTarjeta {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -185,12 +295,12 @@
   <main class="contenedor">
     <section class="hero-centro">
       <h1>Etiquetas para Regalos y Regalo con Mensaje</h1>
-      <p>Descarga etiquetas imprimibles en PDF o envía un regalo digital con temática, sentimiento, redacción cuidada e ícono animado al abrirse.</p>
+      <p>Descarga etiquetas imprimibles en PDF o envía un regalo digital eligiendo una imagen de nuestro catálogo, temática, sentimiento e ícono animado.</p>
     </section>
 
-    <!-- Visor de regalo recibido por enlace (?regalo=...) -->
+    <!-- Visor de regalo recibido por enlace -->
     <section id="visorRegaloRecibido" class="caja-regalo-sorpresa" style="display: none;">
-      <h2>🎁 ¡Te enviaron un regalo!</h2>
+      <h2>🎁 ¡Tienes un regalo especial!</h2>
       <p id="paraQuienRegalo" style="color: var(--suave); margin-bottom: 12px;"></p>
       <div class="paquete-abrible">
         <div id="iconoRegalo" class="icono-dinamico esperando">🎁</div>
@@ -200,17 +310,21 @@
         </button>
         <div id="contenidoSorpresa" class="mensaje-revelado">
           <h3 id="tituloSorpresa" style="margin-bottom: 8px; color: #1b1b20;"></h3>
-          <p id="textoSorpresa" style="font-size: 1.08rem; color: var(--texto); white-space: pre-line;"></p>
+          <div id="contenedorImagenSorpresa" class="imagen-regalo-box">
+            <img id="imgSorpresa" src="" alt="Ilustración del regalo" />
+            <div id="emojiSorpresa" class="emoji-respaldo"></div>
+          </div>
+          <p id="textoSorpresa" style="font-size: 1.08rem; color: var(--texto); white-space: pre-line; margin-top: 12px;"></p>
           <p id="firmaSorpresa" style="margin-top: 14px; font-weight: 600; color: var(--suave);"></p>
         </div>
       </div>
     </section>
 
-    <!-- Creador de enlace de regalo con temática, sentimiento y mejora de redacción -->
+    <!-- Creador de regalo con catálogo de imágenes y envío directo -->
     <section class="caja-regalo-sorpresa">
-      <h2>💌 Enviar un regalo con mensaje al abrirse</h2>
+      <h2>💌 Crear y enviar un regalo con mensaje</h2>
       <p style="color: var(--suave); margin-bottom: 16px;">
-        Elige una temática para que no se repitan las ideas, selecciona el sentimiento y, si escribes tus propias palabras abajo, pulimos la redacción antes de enviarlo.
+        Selecciona una imagen de nuestro catálogo para la temática elegida, escribe o mejora tu mensaje y envíalo por WhatsApp o cópialo al instante.
       </p>
 
       <div class="grid-controles-regalo">
@@ -228,7 +342,7 @@
       <div class="grid-controles-regalo">
         <div class="campo-regalo">
           <label for="tematicaRegalo">Temática del regalo:</label>
-          <select id="tematicaRegalo" onchange="actualizarSugerenciaSiVacio()">
+          <select id="tematicaRegalo" onchange="cambiarTematicaRegalo()">
             <option value="amor">❤️ Amor</option>
             <option value="amistad">🤝 Amistad</option>
             <option value="cumpleanos">🎂 Cumpleaños</option>
@@ -248,6 +362,11 @@
         </div>
       </div>
 
+      <div class="campo-regalo">
+        <label>Elige una imagen de nuestro catálogo (opcional):</label>
+        <div id="catalogoImagenesRegalo" class="catalogo-imagenes-regalo"></div>
+      </div>
+
       <div class="fila-acciones-texto">
         <button type="button" class="btn-inspirar" onclick="sugerirFraseSinRepetir()">
           🎲 Sugerir frase genuina (sin repetir)
@@ -259,16 +378,24 @@
 
       <div class="campo-regalo">
         <label for="mensajeRegalo">Mensaje o palabras clave (se corrige y pule automáticamente al generar):</label>
-        <textarea id="mensajeRegalo" rows="3" placeholder="Escribe aquí lo que sientes o unas palabras clave, por ejemplo: te quiero mucho, gracias por estar siempre..."></textarea>
+        <textarea id="mensajeRegalo" rows="3" placeholder="Escribe aquí lo que sientes o unas palabras clave..."></textarea>
       </div>
 
       <button type="button" class="btn-descargar-mini" style="border: none; cursor: pointer;" onclick="generarEnlaceRegalo()">
-        ✨ Generar enlace del regalo
+        ✨ Preparar regalo para enviar
       </button>
 
-      <div id="resultadoEnlaceRegalo" style="display: none; margin-top: 16px;">
-        <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 6px;">Copia y envía este enlace:</p>
+      <div id="resultadoEnlaceRegalo" style="display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borde);">
+        <p style="font-size: 0.92rem; font-weight: 600; margin-bottom: 6px;">Enlace del regalo listo:</p>
         <input id="inputEnlaceGenerado" type="text" readonly style="width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 8px; background: #f8f9fc;" />
+        <div class="acciones-envio-regalo">
+          <button type="button" class="btn-inspirar" onclick="copiarEnlaceRegalo()">📋 Copiar enlace</button>
+          <a id="btnEnviarWhatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a>
+          <button type="button" class="btn-inspirar" onclick="probarRegaloEnPantalla()">👁️ Ver cómo se abrirá</button>
+        </div>
+        <span id="avisoCopiado" style="display: none; font-size: 0.85rem; color: #15803d; font-weight: 600; margin-top: 8px;">
+          ✓ Enlace copiado al portapapeles.
+        </span>
       </div>
     </section>
 
@@ -317,6 +444,17 @@
 
   <script src="../js/galeria-pdfs.js"></script>
   <script>
+    // Catálogo de imágenes del regalo (puedes subir archivos PNG/JPG a ../img/regalos/)
+    const CATALOGO_IMAGENES_REGALO = [
+      { id: "ninguna", nombre: "Sin imagen", emoji: "✉️", archivo: "", temas: ["amor", "amistad", "cumpleanos", "animo", "navidad"] },
+      { id: "amor-corazon", nombre: "Corazón tierno", emoji: "💘", archivo: "../img/regalos/amor-corazon.png", temas: ["amor"] },
+      { id: "amor-flores", nombre: "Detalle floral", emoji: "🌷", archivo: "../img/regalos/amor-flores.png", temas: ["amor", "cumpleanos"] },
+      { id: "amistad-abrazo", nombre: "Buen equipo", emoji: "🤗", archivo: "../img/regalos/amistad-abrazo.png", temas: ["amistad", "animo"] },
+      { id: "cumple-pastel", nombre: "Pastel festivo", emoji: "🧁", archivo: "../img/regalos/cumple-pastel.png", temas: ["cumpleanos"] },
+      { id: "animo-estrella", nombre: "Luz y calma", emoji: "✨", archivo: "../img/regalos/animo-estrella.png", temas: ["animo", "amistad"] },
+      { id: "navidad-arbol", nombre: "Pino navideño", emoji: "🎄", archivo: "../img/regalos/navidad-arbol.png", temas: ["navidad"] }
+    ];
+
     const FRASES_POR_TEMATICA = {
       amor: [
         "Me gusta mucho la tranquilidad que siento cuando hablamos; hace que cualquier día se sienta más ligero.",
@@ -362,7 +500,52 @@
 
     const historialUsadas = {};
     let contadorEstilo = 0;
+    let imagenSeleccionadaId = "amor-corazon";
     let datosRegaloActual = null;
+
+    function renderizarCatalogoImagenes() {
+      const contenedor = document.getElementById("catalogoImagenesRegalo");
+      const tematica = document.getElementById("tematicaRegalo").value;
+
+      const opciones = CATALOGO_IMAGENES_REGALO.filter(
+        (item) => item.id === "ninguna" || item.temas.includes(tematica)
+      );
+
+      if (!opciones.some((o) => o.id === imagenSeleccionadaId)) {
+        const primeraTematica = opciones.find((o) => o.id !== "ninguna");
+        imagenSeleccionadaId = primeraTematica ? primeraTematica.id : "ninguna";
+      }
+
+      contenedor.innerHTML = opciones
+        .map((item) => {
+          const activa = item.id === imagenSeleccionadaId ? "activa" : "";
+          return `
+            <div class="opcion-img-regalo ${activa}" onclick="seleccionarImagenCatalogo('${item.id}')">
+              <div class="thumb-visual">
+                <img src="${item.archivo}" alt="${item.nombre}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+                <span>${item.emoji}</span>
+              </div>
+              <span class="nombre-img">${item.nombre}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function seleccionarImagenCatalogo(id) {
+      imagenSeleccionadaId = id;
+      renderizarCatalogoImagenes();
+    }
+
+    function cambiarTematicaRegalo() {
+      renderizarCatalogoImagenes();
+      const tematica = document.getElementById("tematicaRegalo").value;
+      const cfg = CONFIG_TEMATICA[tematica] || CONFIG_TEMATICA.amor;
+      const textarea = document.getElementById("mensajeRegalo");
+      if (!textarea.value.trim()) {
+        textarea.placeholder = `Escribe tus palabras para ${tematica} (${cfg.etiqueta.toLowerCase()}) o haz clic en "Sugerir frase genuina"...`;
+      }
+    }
 
     function corregirOrtografiaBasica(texto) {
       let limpio = texto.replace(/\s+/g, " ").trim();
@@ -456,19 +639,12 @@
       const cierreElegido =
         (cierres[sentimiento] && cierres[sentimiento][tematica]) || "";
 
-      if (estilo === 0) {
-        return base;
-      }
-
-      if (estilo === 1 && cierreElegido) {
-        return `${base} ${cierreElegido}`;
-      }
-
+      if (estilo === 0) return base;
+      if (estilo === 1 && cierreElegido) return `${base} ${cierreElegido}`;
       if (estilo === 2 && base.length < 95 && aperturas[sentimiento]) {
         const minuscula = base.charAt(0).toLowerCase() + base.slice(1);
         return aperturas[sentimiento] + minuscula;
       }
-
       return base;
     }
 
@@ -477,10 +653,7 @@
       const sentimiento = document.getElementById("sentimientoRegalo").value;
       const lista = FRASES_POR_TEMATICA[tematica] || FRASES_POR_TEMATICA.amor;
 
-      if (!historialUsadas[tematica]) {
-        historialUsadas[tematica] = [];
-      }
-
+      if (!historialUsadas[tematica]) historialUsadas[tematica] = [];
       let disponibles = lista.filter((f) => !historialUsadas[tematica].includes(f));
       if (!disponibles.length) {
         historialUsadas[tematica] = [];
@@ -513,15 +686,6 @@
       textarea.value = pulirRedaccionConSentimiento(textarea.value, tematica, sentimiento);
     }
 
-    function actualizarSugerenciaSiVacio() {
-      const tematica = document.getElementById("tematicaRegalo").value;
-      const cfg = CONFIG_TEMATICA[tematica] || CONFIG_TEMATICA.amor;
-      const textarea = document.getElementById("mensajeRegalo");
-      if (!textarea.value.trim()) {
-        textarea.placeholder = `Escribe tus palabras para ${tematica} (${cfg.etiqueta.toLowerCase()}) o haz clic en "Sugerir frase genuina"...`;
-      }
-    }
-
     function codificarBase64Utf8(texto) {
       const bytes = new TextEncoder().encode(texto);
       let binario = "";
@@ -543,8 +707,12 @@
     }
 
     function generarEnlaceRegalo() {
-      const para = document.getElementById("destinatarioRegalo").value.trim();
-      const de = document.getElementById("remitenteRegalo").value.trim();
+      const paraLimpio = corregirOrtografiaBasica(
+        document.getElementById("destinatarioRegalo").value.trim()
+      ).replace(/\.$/, "");
+      const deLimpio = corregirOrtografiaBasica(
+        document.getElementById("remitenteRegalo").value.trim()
+      ).replace(/\.$/, "");
       const tematica = document.getElementById("tematicaRegalo").value;
       const sentimiento = document.getElementById("sentimientoRegalo").value;
       let mensajeCrudo = document.getElementById("mensajeRegalo").value.trim();
@@ -564,23 +732,71 @@
       const mensajeFinal = pulirRedaccionConSentimiento(mensajeCrudo, tematica, sentimiento);
       document.getElementById("mensajeRegalo").value = mensajeFinal;
 
-      const payload = JSON.stringify({
-        para: corregirOrtografiaBasica(para).replace(/\.$/, ""),
-        de: corregirOrtografiaBasica(de).replace(/\.$/, ""),
+      const objRegalo = {
+        para: paraLimpio,
+        de: deLimpio,
         tematica,
         sentimiento,
+        imagenId: imagenSeleccionadaId,
         mensaje: mensajeFinal
-      });
+      };
 
-      const token = codificarBase64Utf8(payload);
+      const token = codificarBase64Utf8(JSON.stringify(objRegalo));
       const baseUrl = window.location.origin + window.location.pathname;
-      const enlace = `${baseUrl}?regalo=${encodeURIComponent(token)}`;
+      const slugPara = paraLimpio
+        ? `&para=${encodeURIComponent(paraLimpio.toLowerCase().replace(/\s+/g, "-"))}`
+        : "";
+      const enlace = `${baseUrl}?detalle=${encodeURIComponent(token)}${slugPara}`;
 
       const cajaResultado = document.getElementById("resultadoEnlaceRegalo");
       const inputEnlace = document.getElementById("inputEnlaceGenerado");
       inputEnlace.value = enlace;
       cajaResultado.style.display = "block";
-      inputEnlace.select();
+      document.getElementById("avisoCopiado").style.display = "none";
+
+      const saludoWa = paraLimpio ? `Hola ${paraLimpio}, ` : "Hola, ";
+      const textoWa = `${saludoWa}tienes un detalle preparado aquí: ${enlace}`;
+      document.getElementById("btnEnviarWhatsapp").href =
+        `https://wa.me/?text=${encodeURIComponent(textoWa)}`;
+
+      datosRegaloActual = objRegalo;
+    }
+
+    function copiarEnlaceRegalo() {
+      const input = document.getElementById("inputEnlaceGenerado");
+      if (!input.value) return;
+      input.select();
+      navigator.clipboard?.writeText(input.value).catch(() => {
+        document.execCommand("copy");
+      });
+      document.getElementById("avisoCopiado").style.display = "inline-block";
+    }
+
+    function probarRegaloEnPantalla() {
+      if (!datosRegaloActual) return;
+      prepararVisorRegalo(datosRegaloActual, true);
+      document.getElementById("visorRegaloRecibido").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function prepararVisorRegalo(parsed, abrirDirecto) {
+      datosRegaloActual = parsed;
+      const tematica = parsed.tematica || "amor";
+      const cfg = CONFIG_TEMATICA[tematica] || CONFIG_TEMATICA.amor;
+      const icono = document.getElementById("iconoRegalo");
+
+      icono.textContent = cfg.iconoCerrado;
+      icono.className = "icono-dinamico esperando";
+      document.getElementById("contenidoSorpresa").classList.remove("visible");
+      document.getElementById("btnAbrirSorpresa").style.display = "inline-block";
+      document.getElementById("visorRegaloRecibido").style.display = "block";
+
+      document.getElementById("paraQuienRegalo").textContent = parsed.para
+        ? `Para: ${parsed.para}`
+        : "";
+
+      if (abrirDirecto) {
+        revelarRegalo();
+      }
     }
 
     function revelarRegalo() {
@@ -596,6 +812,36 @@
       document.getElementById("tituloSorpresa").textContent = datosRegaloActual.para
         ? `Un mensaje especial para ${datosRegaloActual.para}:`
         : "Tu mensaje sorpresa:";
+
+      const imgObj = CATALOGO_IMAGENES_REGALO.find(
+        (item) => item.id === (datosRegaloActual.imagenId || "ninguna")
+      );
+      const cajaImg = document.getElementById("contenedorImagenSorpresa");
+      const tagImg = document.getElementById("imgSorpresa");
+      const tagEmoji = document.getElementById("emojiSorpresa");
+
+      if (imgObj && imgObj.id !== "ninguna") {
+        cajaImg.classList.add("visible");
+        tagEmoji.textContent = imgObj.emoji;
+        tagEmoji.style.display = "block";
+        if (imgObj.archivo) {
+          tagImg.style.display = "none";
+          tagImg.onload = function () {
+            tagImg.style.display = "block";
+            tagEmoji.style.display = "none";
+          };
+          tagImg.onerror = function () {
+            tagImg.style.display = "none";
+            tagEmoji.style.display = "block";
+          };
+          tagImg.src = imgObj.archivo;
+        } else {
+          tagImg.style.display = "none";
+        }
+      } else {
+        cajaImg.classList.remove("visible");
+      }
+
       document.getElementById("textoSorpresa").textContent = datosRegaloActual.mensaje;
       document.getElementById("firmaSorpresa").textContent = datosRegaloActual.de
         ? `${cfg.etiqueta}: ${datosRegaloActual.de}`
@@ -605,24 +851,19 @@
     }
 
     (function initRegaloDesdeUrl() {
+      renderizarCatalogoImagenes();
+
       const params = new URLSearchParams(window.location.search);
-      const token = params.get("regalo");
+      const token = params.get("detalle") || params.get("regalo");
       if (!token) return;
 
       try {
         const parsed = JSON.parse(decodificarBase64Utf8(token));
         if (parsed && parsed.mensaje) {
-          datosRegaloActual = parsed;
-          const cfg = CONFIG_TEMATICA[parsed.tematica] || CONFIG_TEMATICA.amor;
-          document.getElementById("iconoRegalo").textContent = cfg.iconoCerrado;
-          document.getElementById("visorRegaloRecibido").style.display = "block";
-          if (parsed.para) {
-            document.getElementById("paraQuienRegalo").textContent = `Para: ${parsed.para}`;
-          }
+          prepararVisorRegalo(parsed, false);
         }
       } catch (_) {}
     })();
   </script>
 </body>
 </html>
-
